@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: wa-bot-spreadsheet
+    env: docker
+    plan: free
+    envVars:
+      - key: SPREADSHEET_ID
+        sync: false
+      - key: GOOGLE_SERVICE_ACCOUNT_EMAIL
+        sync: false
+      - key: BOT_PREFIX
+        value: !cari
+    healthCheckPath: /health
